@@ -649,6 +649,19 @@ button[type="submit"] i {
 .side-widget.active {
   left: 0;
 }
+.side-widget .side-widget-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 3;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  padding: 4px 10px;
+  cursor: pointer;
+}
 .side-widget.active .logo {
   opacity: 1;
   transform: translateX(0);
@@ -1067,6 +1080,11 @@ button[type="submit"] i {
   left: 0;
   top: 0;
   overflow: hidden;
+  touch-action: pan-y !important;
+}
+.slider .slider-images.swiper-container-pointer-events.swiper-container-vertical,
+.slider .slider-texts.swiper-container-pointer-events {
+  touch-action: pan-y !important;
 }
 .slider .slider-images .swiper-slide {
   background-size: cover !important;

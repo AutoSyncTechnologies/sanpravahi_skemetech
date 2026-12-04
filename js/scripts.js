@@ -24,11 +24,38 @@
 
 
     /* HAMBURGER */
-    $('.hamburger').on('click', function () {
+    function closeSideWidget() {
+      $(".hamburger").removeClass("active");
+      $(".side-widget").removeClass("active");
+      $(".section-wrapper").removeClass("no-transform");
+    }
+
+    if ($('.side-widget').length && !$('.side-widget .side-widget-close').length) {
+      $('.side-widget').append('<button type="button" class="side-widget-close" aria-label="Close menu">&times;</button>');
+    }
+
+    $('.hamburger').on('click', function (e) {
+      e.stopPropagation();
       $(".hamburger").toggleClass("active")
       $(".side-widget").toggleClass("active")
       $(".section-wrapper").toggleClass("no-transform")
-    })
+    });
+
+    $('.side-widget').on('click', '.side-widget-close, a', function () {
+      closeSideWidget();
+    });
+
+    $(document).on('click', function (e) {
+      if ($('.side-widget').hasClass('active') && !$(e.target).closest('.side-widget, .hamburger').length) {
+        closeSideWidget();
+      }
+    });
+
+    $(document).on('keydown', function (e) {
+      if (e.key === 'Escape' && $('.side-widget').hasClass('active')) {
+        closeSideWidget();
+      }
+    });
 
     /* SEARCH */
     $('.search-button').on('click', function () {
@@ -136,6 +163,7 @@
       prevEl: '.button-prev',
     },
     touchRatio: 0,
+    allowTouchMove: false,
 
     pagination: {
       el: '.swiper-fraction',
@@ -157,6 +185,7 @@
     centeredSlides: true,
     slidesPerView: 1,
     touchRatio: 0,
+    allowTouchMove: false,
     slideToClickedSlide: false,
     loop: true,
     loopedSlides: 1,
@@ -182,6 +211,7 @@
     centeredSlides: true,
     slidesPerView: 1,
     touchRatio: 0,
+    allowTouchMove: false,
     slideToClickedSlide: false,
     loop: true,
     loopedSlides: 1,
