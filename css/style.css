@@ -1088,6 +1088,8 @@ button[type="submit"] i {
 }
 .slider .slider-images .swiper-slide {
   background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
 }
 .slider .slider-images .swiper-slide .mobile-slide {
   width: 100%;
@@ -1096,6 +1098,8 @@ button[type="submit"] i {
   left: 0;
   top: 0;
   background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
   display: none;
 }
 .slider .slider-texts {
